@@ -1,3 +1,4 @@
+import Toybox.Attention;
 import Toybox.Graphics;
 import Toybox.Lang;
 import Toybox.Math;
@@ -28,6 +29,9 @@ class HudView extends WatchUi.View {
     private const HR_MIN = 40;
     private const HR_MAX = 230;
 
+    // Helligkeit des Displays bei LIVE, 0.0 bis 1.0
+    private const LIVE_LIGHT = 0.3;
+
     private const RING_R = 121;
     private const RING_W = 11;
     private const SPAN = 80;      // Grad pro Ringteil
@@ -37,6 +41,7 @@ class HudView extends WatchUi.View {
     private var _receiver as BleReceiver;
     private var _timer as Timer.Timer = new Timer.Timer();
     private var _s as Float = 1.0;
+    private var _lightOn as Boolean = false;
     private var _fontName as FontType = Graphics.FONT_TINY;
     private var _fontNameSmall as FontType = Graphics.FONT_XTINY;
     private var _fontValue as FontType = Graphics.FONT_TINY;
@@ -75,7 +80,20 @@ class HudView extends WatchUi.View {
 
     function onTick() as Void {
         _receiver.keepAlive();
+        updateLight();
         WatchUi.requestUpdate();
+    }
+
+    //! Hält das Display beleuchtet, solange Spielwerte ankommen. Die Uhr schaltet
+    //! das Licht nach ihrer eigenen Zeit ab, deshalb jede Sekunde neu.
+    private function updateLight() as Void {
+        var live = _data.isLive() && _data.inGame;
+        if (live) {
+            Attention.backlight(LIVE_LIGHT);
+        } else if (_lightOn) {
+            Attention.backlight(false);
+        }
+        _lightOn = live;
     }
 
     function onUpdate(dc as Dc) as Void {

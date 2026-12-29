@@ -44,4 +44,5 @@ Das ältere Format mit "SC", Version und Zähler davor wird auch erkannt.
 - Bei Hunger, Durst und Gesundheit werden Zahl und Füllstand ab 50 % gelb und ab 30 % rot.
 - Der Herzring reicht von 40 bis 230 bpm.
 - Nach 10 s ohne Paket werden die Werte grau und es erscheint KEIN SIGNAL.
+- Bei LIVE bleibt das Display beleuchtet. Helligkeit: `LIVE_LIGHT` in `source/HudView.mc`.
 - Badge-Inhalte: `drawBadgeContent()` in `source/HudView.mc`.
