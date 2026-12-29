@@ -2,4 +2,5 @@ bin/
 developer_key*
 *.der
 *.pem
-DEGUB/
+DEBUG/
+RELEASE/
