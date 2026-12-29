@@ -21,6 +21,6 @@ class ScTelemetryApp extends Application.AppBase {
     }
 
     function getInitialView() as [Views] or [Views, InputDelegates] {
-        return [new HudView(_data, _receiver), new HudDelegate(_data)];
+        return [new HudView(_data, _receiver)];
     }
 }

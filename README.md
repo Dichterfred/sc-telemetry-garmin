@@ -6,7 +6,6 @@ Watch-App (Monkey C, SDK 9.3.1, API 5.2.0) für `fenix7`, `fenix7pro` und `fenix
 
 1. Ordner in VS Code öffnen.
 2. `Strg+F5` drücken und das Gerät wählen. Für die Pro Solar mit WLAN: `fenix7pro`.
-3. START drücken oder tippen: Demo-Werte ein/aus.
 
 Auf die Uhr: `Monkey C: Build for Device`, dann die `.prg` nach `GARMIN/APPS` kopieren.
 
@@ -16,6 +15,8 @@ Der PC bietet einen GATT-Service an, die Uhr sucht ihn, verbindet sich und abonn
 
 - Service: `aaaaaaaa-aaaa-aaaa-aaaa-aaaaaaaaaaaa`
 - Wert (Notify): `aaaaaaaa-aaaa-aaaa-aaaa-aaaaaaaaaaab`
+
+Das sind die Vorgaben. Beide UUIDs lassen sich in der Connect App unter den Einstellungen der App ändern und gelten nach einem Neustart der App auf der Uhr. Das PC-Programm muss dieselben UUIDs verwenden. Bei einer ungültigen UUID zeigt die Uhr BLE AUS, ein leeres Feld nutzt die Vorgabe. Die Einstellungen erscheinen nur, wenn die App aus dem Connect IQ Store kommt (auch als Beta).
 
 Im Menü sendet der PC ein einzelnes Byte `0x00`, die Uhr zeigt dann NICHT IM SPIEL. Im Spiel sendet er abwechselnd Name und Location:
 

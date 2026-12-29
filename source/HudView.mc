@@ -84,7 +84,7 @@ class HudView extends WatchUi.View {
         dc.setAntiAlias(true);
 
         // Winkel: 0 = rechts, gegen den Uhrzeigersinn. Jeder Teil füllt sich nach oben.
-        var on = _data.demo || (_data.isLive() && _data.inGame);
+        var on = _data.isLive() && _data.inGame;
         var hunger = _data.hunger();
         var thirst = _data.thirst();
         var health = _data.health();
@@ -272,9 +272,7 @@ class HudView extends WatchUi.View {
         var text;
         var color = SEARCH;
         var v1 = _data.v1Counter;
-        if (_data.demo) {
-            text = "DEMO";
-        } else if (!_receiver.available) {
+        if (!_receiver.available) {
             text = "BLE AUS";
             color = WARN;
         } else if (!_data.isLive()) {

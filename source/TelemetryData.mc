@@ -20,7 +20,6 @@ class TelemetryData {
     static const STALE_MS = 10000;
     static const MAX_PARTS = 4;
 
-    var demo as Boolean = false;
     //! false, solange der PC meldet, dass kein Spiel läuft
     var inGame as Boolean = true;
     //! Zähler eines alten Version-1-Pakets, nur für den Empfangstest
@@ -125,10 +124,6 @@ class TelemetryData {
         }
     }
 
-    function toggleDemo() as Void {
-        demo = !demo;
-    }
-
     //! Millisekunden seit dem letzten Paket, null = noch keins
     function age() as Number? {
         var last = _lastPacket;
@@ -140,10 +135,10 @@ class TelemetryData {
         return a != null && a < STALE_MS;
     }
 
-    function hunger() as Number? { return demo ? 45 : _hunger; }
-    function thirst() as Number? { return demo ? 18 : _thirst; }
-    function health() as Number? { return demo ? 92 : _health; }
-    function heartRate() as Number? { return demo ? 61 : _heartRate; }
-    function playerName() as String? { return demo ? "Dichterfred" : _name; }
-    function location() as String? { return demo ? "Levski" : _location; }
+    function hunger() as Number? { return _hunger; }
+    function thirst() as Number? { return _thirst; }
+    function health() as Number? { return _health; }
+    function heartRate() as Number? { return _heartRate; }
+    function playerName() as String? { return _name; }
+    function location() as String? { return _location; }
 }

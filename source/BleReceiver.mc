@@ -1,3 +1,4 @@
+import Toybox.Application;
 import Toybox.BluetoothLowEnergy;
 import Toybox.Lang;
 import Toybox.System;
@@ -7,6 +8,7 @@ import Toybox.WatchUi;
 //! Ablauf: Profil registrieren, PC über die Service-UUID suchen, verbinden,
 //! Benachrichtigungen einschalten. Bei Abbruch beginnt die Suche von vorn.
 class BleReceiver extends BluetoothLowEnergy.BleDelegate {
+    //! Vorgaben, falls die Einstellung in der Connect App leer ist
     private const SERVICE_UUID = "aaaaaaaa-aaaa-aaaa-aaaa-aaaaaaaaaaaa";
     private const VALUE_UUID = "aaaaaaaa-aaaa-aaaa-aaaa-aaaaaaaaaaab";
     //! So lange darf Verbinden dauern oder eine Verbindung ohne Daten bleiben
@@ -38,6 +40,8 @@ class BleReceiver extends BluetoothLowEnergy.BleDelegate {
 
     function start() as Void {
         try {
+            _service = uuidSetting("serviceUuid", SERVICE_UUID);
+            _value = uuidSetting("valueUuid", VALUE_UUID);
             BluetoothLowEnergy.setDelegate(self);
             BluetoothLowEnergy.registerProfile({
                 :uuid => _service,
@@ -51,6 +55,14 @@ class BleReceiver extends BluetoothLowEnergy.BleDelegate {
             available = false;
             System.println("BLE-Start fehlgeschlagen: " + e.getErrorMessage());
         }
+    }
+
+    //! Liest eine UUID aus den Einstellungen der Connect App.
+    //! Eine ungültige UUID löst eine Exception aus, die Uhr zeigt dann BLE AUS.
+    private function uuidSetting(key as String, fallback as String) as Uuid {
+        var value = Application.Properties.getValue(key);
+        var text = value instanceof String ? cleanUuid(value) : "";
+        return BluetoothLowEnergy.stringToUuid(text.length() == 0 ? fallback : text);
     }
 
     function stop() as Void {
@@ -179,6 +191,19 @@ class BleReceiver extends BluetoothLowEnergy.BleDelegate {
         }
         WatchUi.requestUpdate();
     }
+}
+
+//! Entfernt Leerzeichen und Zeilenumbrüche, die beim Einfügen am Handy
+//! entstehen, und schreibt alles klein.
+function cleanUuid(text as String) as String {
+    var out = "";
+    var chars = text.toCharArray();
+    for (var i = 0; i < chars.size(); i++) {
+        if (chars[i] != ' ' && chars[i] != '\n' && chars[i] != '\r' && chars[i] != '\t') {
+            out += chars[i];
+        }
+    }
+    return out.toLower();
 }
 
 //! Übersetzt die Nachrichten des PCs in das Format von TelemetryData.decode().

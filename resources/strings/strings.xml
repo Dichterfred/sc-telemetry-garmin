@@ -1,3 +1,6 @@
 <strings>
     <string id="AppName">SC Telemetrie</string>
+    <string id="ServiceUuidTitle">Service-UUID</string>
+    <string id="ValueUuidTitle">Wert-UUID</string>
+    <string id="UuidPrompt">Gleiche UUID wie im PC-Programm. Danach die App auf der Uhr neu starten.</string>
 </strings>
